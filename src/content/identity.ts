@@ -17,7 +17,7 @@ export const identity = {
   github: { handle: 'Nileshsrv', url: 'https://github.com/Nileshsrv' },
   linkedin: 'https://www.linkedin.com/in/nilesh-kumar-srivastava/',
   // TODO(nilesh): drop Nilesh_Kumar_Srivastava_Resume.pdf into public/. Until then this link 404s.
-  resume: '/Nilesh_Kumar_Srivastava_Resume.pdf',
+  resume: '/resume.pdf',
 } as const;
 
 export interface Experience {
