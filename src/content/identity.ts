@@ -33,8 +33,8 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     role: 'Embedded Systems Engineering Intern',
-    org: 'Solkrit / SolderLab',
-    period: '2026 – Present',
+    org: 'Solkrit',
+    period: 'AUG 2026 – Present',
     // TODO(nilesh): README says "Vellore", résumé says "Noida" for the internship location.
     // Show no city on the experience card until confirmed.
     location: null,
