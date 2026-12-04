@@ -16,7 +16,7 @@ export const scenes: Scene[] = [
   { id: 'wake', n: '01', time: '05:47', place: 'Noida, NCR', title: 'Wake', file: 'scene_01_wake.mp4' },
   { id: 'commute', n: '02', time: '06:12', place: 'Platform 2', title: 'Commute', file: 'scene_02_commute.mp4' },
   { id: 'transit', n: '03', time: '06:20', place: 'Line 1 · Car 4', title: 'In transit', file: 'scene_03_transit.mp4' },
-  { id: 'clockin', n: '04', time: '07:05', place: 'Solkrit / SolderLab', title: 'Clock in', file: 'scene_04_clockin.mp4' },
+  { id: 'clockin', n: '04', time: '07:05', place: 'Solkrit', title: 'Clock in', file: 'scene_04_clockin.mp4' },
   { id: 'signal', n: '05', time: '13:30', place: 'The lab', title: 'Signal', file: 'scene_05_signal.mp4' },
   { id: 'afterhours', n: '06', time: '21:40', place: 'Dark room', title: 'After hours', file: 'scene_06_afterhours.mp4' },
   { id: 'endofline', n: '07', time: '23:59', place: 'Rooftop', title: 'End of line', file: 'scene_07_endofline.mp4' },
@@ -31,7 +31,7 @@ export const monologue = {
     head: 'Same train every morning. Different problem every time.',
     lines: [
       'First-year B.Tech at VIT Vellore.',
-      'Embedded Systems Engineering Intern at Solkrit / SolderLab.',
+      'Embedded Systems Engineering Intern at Solkrit.',
       'AI/ML at Vinnovate IT. Projects at E-CELL VIT.',
       'I turn sensor data, physical systems and algorithms into things that work outside a browser tab.',
     ],
