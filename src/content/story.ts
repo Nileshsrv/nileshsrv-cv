@@ -1,7 +1,7 @@
 // The story layer: one day on the line, told in timestamps.
 // Narration is voice, not fact. Every factual claim inside it comes from identity.ts / projects.ts.
 
-export type SceneId = 'wake' | 'commute' | 'transit' | 'clockin' | 'signal' | 'afterhours' | 'endofline';
+export type SceneId = 'wake' | 'commute' | 'transit' | 'clockin' | 'signal' | 'dusk' | 'afterhours' | 'endofline';
 
 export interface Scene {
   id: SceneId;
@@ -18,14 +18,17 @@ export const scenes: Scene[] = [
   { id: 'transit', n: '03', time: '06:20', place: 'Line 1 · Car 4', title: 'In transit', file: 'scene_03_transit.mp4' },
   { id: 'clockin', n: '04', time: '07:05', place: 'Solkrit', title: 'Clock in', file: 'scene_04_clockin.mp4' },
   { id: 'signal', n: '05', time: '13:30', place: 'The lab', title: 'Signal', file: 'scene_05_signal.mp4' },
-  { id: 'afterhours', n: '06', time: '21:40', place: 'Dark room', title: 'After hours', file: 'scene_06_afterhours.mp4' },
-  { id: 'endofline', n: '07', time: '23:59', place: 'Rooftop', title: 'End of line', file: 'scene_07_endofline.mp4' },
+  { id: 'dusk', n: '06', time: '18:52', place: 'Skyline', title: 'Sunset', file: 'scene_06_dusk.mp4' },
+  { id: 'afterhours', n: '07', time: '21:40', place: 'Dark room', title: 'After hours', file: 'scene_07_afterhours.mp4' },
+  { id: 'endofline', n: '08', time: '23:59', place: 'Rooftop', title: 'End of line', file: 'scene_08_endofline.mp4' },
 ];
+
+export const sceneById = (id: SceneId): Scene => scenes.find((s) => s.id === id)!;
 
 export const monologue = {
   wake: [
-    'Hey, you. Yeah, you — still scrolling.',
-    'Most people see the app. I see the board underneath it, the sensor behind it, and the battery it is quietly draining.',
+    'ik u like scrolling..',
+    'keep scrolling this page too :)',
   ],
   commute: {
     head: 'Same train every morning. Different problem every time.',
@@ -48,10 +51,15 @@ export const monologue = {
   signal: {
     head: 'Some signals take a whole year to arrive.',
   },
+  dusk: {
+    head: 'The sun clocks out.',
+    sub: 'The city doesn’t. Neither does the bench.',
+  },
   afterhours: {
     head: 'The log of everything that went right.',
   },
   endofline: {
+    doodle: 'Leave a mark before you go.',
     head: 'Last train’s gone.',
     sub: 'Your move.',
     outro: 'The 06:12 leaves tomorrow. It always does.',
@@ -69,6 +77,7 @@ export const stations = [
   'saavlay',
   'moirex',
   'translatex',
+  'telegram-bots',
 ] as const;
 
 export const archive = ['agrisense', 'school-builds', 'pcci', 'lattice', 'roboreach', 'wrc-2026'] as const;

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { monologue, scenes, stations, archive } from '../content/story';
+import { monologue, sceneById, stations, archive } from '../content/story';
 import { projects, type Project } from '../content/projects';
 import { blockById } from '../content/blocks';
 import { Video } from './Video';
@@ -52,7 +52,7 @@ function Station({ p, i, onReadme }: { p: Project; i: number; onReadme: (p: Proj
 }
 
 export function Transit() {
-  const scene = scenes[2]!;
+  const scene = sceneById('transit');
   const [readme, setReadme] = useState<Project | null>(null);
   const list = stations.map(byId);
 

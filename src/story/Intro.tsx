@@ -4,7 +4,7 @@ import { gsap } from './gsap';
 const LINES = ['> mount /dev/memory', '> replay --day 2026-12-03', '> rendering city…'];
 
 /** ~1.8 s cold open. Any key or click skips. Not shown under reduced motion (caller decides). */
-export function Intro({ onDone }: { onDone: () => void }) {
+export function Intro({ onDone, onLeaving }: { onDone: () => void; onLeaving: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
   const done = useRef(false);
@@ -19,7 +19,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
       gsap.to(el, { yPercent: -100, duration: 0.9, ease: 'expo.inOut', onComplete: onDone });
       onDoneEarly();
     };
-    const onDoneEarly = () => window.dispatchEvent(new Event('intro:leaving'));
+    const onDoneEarly = () => onLeaving();
     const tl = gsap.timeline({ onComplete: finish });
     tl.to(counter, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: () => setN(Math.round(counter.v)) });
     // Safety net: background tabs throttle animation frames, timers still fire.

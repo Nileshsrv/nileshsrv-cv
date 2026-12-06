@@ -1,10 +1,10 @@
 import { research } from '../content/identity';
-import { frontier, monologue, scenes } from '../content/story';
+import { frontier, monologue, sceneById } from '../content/story';
 import { projects } from '../content/projects';
 import { Chyron, SceneTitle, Tags } from './bits';
 
 export function Signal() {
-  const scene = scenes[4]!;
+  const scene = sceneById('signal');
   const items = frontier.map((id) => projects.find((p) => p.id === id)!);
   return (
     <section id="signal" className="scene signal" aria-labelledby="signal-h">

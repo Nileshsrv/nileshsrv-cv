@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Starfield } from './Starfield';
 import { identity, education, experience } from '../content/identity';
 import { skills } from '../content/skills';
 
 type Line = { kind: 'in' | 'out' | 'err'; body: ReactNode };
 
 const HELP: Line[] = [
-  { kind: 'out', body: 'commands: help · about · skills · contact · resume · clear · exit' },
+  { kind: 'out', body: 'commands: help · whoami · skills · contact · instagram · resume · clear · exit' },
 ];
 
 function run(cmd: string): Line[] | 'clear' | 'exit' {
@@ -16,6 +17,8 @@ function run(cmd: string): Line[] | 'clear' | 'exit' {
     case '?':
       return HELP;
     case 'about':
+      return [{ kind: 'err', body: 'about: deprecated. try whoami' }];
+    case 'whoami':
       return [
         { kind: 'out', body: `${identity.name} — ${identity.tagline}` },
         { kind: 'out', body: identity.bio },
@@ -31,7 +34,15 @@ function run(cmd: string): Line[] | 'clear' | 'exit' {
         { kind: 'out', body: <>email    <a href={`mailto:${identity.email}`}>{identity.email}</a></> },
         { kind: 'out', body: <>linkedin <a href={identity.linkedin} target="_blank" rel="noopener noreferrer">{identity.linkedin.replace('https://www.', '')}</a></> },
         { kind: 'out', body: <>github   <a href={identity.github.url} target="_blank" rel="noopener noreferrer">github.com/{identity.github.handle}</a></> },
+        { kind: 'out', body: <>insta    <a href={identity.instagram.url} target="_blank" rel="noopener noreferrer">@{identity.instagram.handle}</a></> },
       ];
+    case 'instagram':
+    case 'insta':
+    case 'ig':
+    case 'instagram.com/nileshsrv_0725':
+    case '@nileshsrv_0725':
+      window.open(identity.instagram.url, '_blank', 'noopener,noreferrer');
+      return [{ kind: 'out', body: <>opening instagram → <a href={identity.instagram.url} target="_blank" rel="noopener noreferrer">@{identity.instagram.handle}</a></> }];
     case 'resume':
     case 'résumé':
       return [{ kind: 'out', body: <>résumé → <a href={identity.resume}>{identity.resume}</a></> }];
@@ -84,7 +95,8 @@ export default function Terminal({ onExit, autoFocus = true }: { onExit: () => v
   };
 
   return (
-    <div className="term" onClick={(e) => (e.target as HTMLElement).tagName !== 'A' && logRef.current?.parentElement?.querySelector('input')?.focus()}>
+    <div className="term term--galaxy" onClick={(e) => (e.target as HTMLElement).tagName !== 'A' && logRef.current?.parentElement?.querySelector('input')?.focus()}>
+      <Starfield />
       <div className="term__bar silk" aria-hidden="true">
         <span>/dev/ttyUSB0</span>
         <span>115200 8N1</span>

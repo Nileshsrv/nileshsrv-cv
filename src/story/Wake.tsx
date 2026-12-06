@@ -1,10 +1,10 @@
 import { identity } from '../content/identity';
-import { monologue, scenes } from '../content/story';
+import { monologue, sceneById } from '../content/story';
 import { Video } from './Video';
 import { Chyron } from './bits';
 
 export function Wake() {
-  const scene = scenes[0]!;
+  const scene = sceneById('wake');
   return (
     <section id="wake" className="scene wake" aria-labelledby="wake-name">
       <div className="wake__media">

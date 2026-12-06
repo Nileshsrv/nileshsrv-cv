@@ -26,6 +26,12 @@ export function stopLenis() {
   lenis = null;
 }
 
+/** Freeze/unfreeze page scrolling (modal prompts). */
+export function holdScroll(on: boolean) {
+  if (lenis) (on ? lenis.stop() : lenis.start());
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+}
+
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;

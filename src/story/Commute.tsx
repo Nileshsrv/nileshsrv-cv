@@ -1,9 +1,9 @@
-import { monologue, scenes } from '../content/story';
+import { monologue, sceneById } from '../content/story';
 import { Video } from './Video';
 import { Chyron, SceneTitle } from './bits';
 
 export function Commute() {
-  const scene = scenes[1]!;
+  const scene = sceneById('commute');
   return (
     <section id="commute" className="scene commute" aria-labelledby="commute-h">
       <div className="commute__pin">

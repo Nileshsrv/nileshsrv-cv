@@ -1,11 +1,11 @@
 import { experience } from '../content/identity';
-import { features, monologue, scenes } from '../content/story';
+import { features, monologue, sceneById } from '../content/story';
 import { GnssSim } from '../ui/GnssSim';
 import { Video } from './Video';
 import { Chyron, SceneTitle } from './bits';
 
 export function ClockIn() {
-  const scene = scenes[3]!;
+  const scene = sceneById('clockin');
   const xp = experience[0]!;
   return (
     <section id="clockin" className="scene clockin" aria-labelledby="clockin-h">

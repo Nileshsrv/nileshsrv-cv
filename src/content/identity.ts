@@ -16,7 +16,7 @@ export const identity = {
   email: 'nileshsrvjul25@gmail.com',
   github: { handle: 'Nileshsrv', url: 'https://github.com/Nileshsrv' },
   linkedin: 'https://www.linkedin.com/in/nilesh-kumar-srivastava/',
-  // TODO(nilesh): drop Nilesh_Kumar_Srivastava_Resume.pdf into public/. Until then this link 404s.
+  instagram: { handle: 'nileshsrv_0725', url: 'https://instagram.com/nileshsrv_0725' },
   resume: '/resume.pdf',
 } as const;
 

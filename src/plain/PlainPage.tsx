@@ -180,6 +180,9 @@ export default function PlainPage({ onFieldManual }: { onFieldManual: () => void
               GitHub: <a href={identity.github.url} rel="me noopener">{identity.github.handle}</a>
             </li>
             <li>
+              Instagram: <a href={identity.instagram.url} target="_blank" rel="me noopener noreferrer">@{identity.instagram.handle}</a>
+            </li>
+            <li>
               <a href={identity.resume}>Résumé (PDF)</a>
             </li>
           </ul>

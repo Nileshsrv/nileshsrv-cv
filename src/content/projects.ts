@@ -153,6 +153,20 @@ export const projects: Project[] = [
     skills: ['LLM APIs'],
   },
 
+  {
+    id: 'telegram-bots',
+    block: 'craft',
+    name: 'Telegram Bots + Data API',
+    what: 'Telegram bots backed by a database I host myself: the bot pulls its data through APIs. Built as a cybersecurity project.',
+    detail: [
+      'Telegram bots that fetch their data over APIs from a self-hosted database.',
+      'Built as a cybersecurity project.',
+    ],
+    stack: ['Telegram Bot API', 'REST APIs', 'Hosted database'],
+    badges: [],
+    skills: ['REST'],
+  },
+
   // ── 3. ACT ─────────────────────────────────────────────────
   {
     id: 'kinetisync',

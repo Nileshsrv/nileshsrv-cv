@@ -1,11 +1,11 @@
 import { unlocks, beyondTheLab } from '../content/achievements';
 import { skills } from '../content/skills';
-import { monologue, scenes } from '../content/story';
+import { monologue, sceneById } from '../content/story';
 import { Video } from './Video';
 import { Chyron, SceneTitle } from './bits';
 
 export function AfterHours() {
-  const scene = scenes[5]!;
+  const scene = sceneById('afterhours');
   const rowA = unlocks.slice(0, 8).map((u) => u.title);
   const rowB = unlocks.slice(8).map((u) => u.title);
   return (

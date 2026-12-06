@@ -1,13 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
 import { identity } from '../content/identity';
-import { monologue, scenes } from '../content/story';
+import { monologue, sceneById } from '../content/story';
 import { Video } from './Video';
 import { Chyron, SceneTitle } from './bits';
+import { Doodle } from './Doodle';
 
 const Terminal = lazy(() => import('../ui/Terminal'));
 
 export function EndOfLine({ onPlain }: { onPlain: () => void }) {
-  const scene = scenes[6]!;
+  const scene = sceneById('endofline');
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const copy = async () => {
     try {
@@ -41,6 +42,7 @@ export function EndOfLine({ onPlain }: { onPlain: () => void }) {
           </button>
           <a className="pill" href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a className="pill" href={identity.github.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a className="pill" href={identity.instagram.url} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
           <a className="pill" href={identity.resume}>Résumé PDF</a>
           <button type="button" className="pill pill--ghost" onClick={onPlain}>Plain version</button>
         </div>
@@ -48,6 +50,10 @@ export function EndOfLine({ onPlain }: { onPlain: () => void }) {
           <Suspense fallback={<div className="term term--loading mono">connecting…</div>}>
             <Terminal onExit={() => document.getElementById('wake')?.scrollIntoView()} autoFocus={false} />
           </Suspense>
+        </div>
+        <div className="endofline__doodle">
+          <p className="voice endofline__leave">{monologue.endofline.doodle}</p>
+          <Doodle />
         </div>
         <footer className="outro">
           <p className="voice">{monologue.endofline.outro}</p>

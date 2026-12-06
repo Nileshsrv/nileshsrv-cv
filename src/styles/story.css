@@ -1,4 +1,5 @@
 @import './panel.css';
+@import './story-extra.css';
 
 /* ════════ Base ════════ */
 html.lenis, html.lenis body { height: auto; }
@@ -37,7 +38,8 @@ html.lenis, html.lenis body { height: auto; }
 .hud {
   position: fixed; inset: 0 0 auto 0; z-index: 90; height: 64px; padding: 0 24px;
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
-  color: var(--bone); mix-blend-mode: difference; pointer-events: none;
+  color: var(--bone); pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.38) 70%, transparent);
 }
 .hud > * { pointer-events: auto; }
 .hud__mark { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: var(--bone); text-decoration: none; }
@@ -48,9 +50,13 @@ html.lenis, html.lenis body { height: auto; }
 .hud__link, .hud__cta {
   min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
   font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-  background: transparent; color: var(--bone); border: 1px solid var(--bone);
+  background: rgba(5, 5, 5, 0.55); color: var(--bone); border: 1px solid rgba(241, 236, 226, 0.7);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
-.hud__cta { background: var(--bone); color: var(--ink); }
+.hud__link:hover { background: var(--bone); color: var(--ink); }
+.hud__cta { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.hud__cta:hover { background: var(--red); border-color: var(--red); }
 
 .rail { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 89; mix-blend-mode: difference; }
 .rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; position: relative; }
@@ -64,7 +70,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 640px) {
   .hud { padding: 0 14px; gap: 10px; height: 56px; }
   .hud__clock .hud__place { display: none; }
-  .hud__link { display: none; }
+  .hud__link, .hud__cta { padding: 0 11px; font-size: 10.5px; letter-spacing: 0.1em; min-height: 36px; }
 }
 
 /* ════════ Intro ════════ */
@@ -82,12 +88,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
 .scanlines { position: fixed; inset: 0; z-index: 151; pointer-events: none; opacity: 0.07; background: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px); }
-.cursor {
-  position: fixed; left: -18px; top: -18px; z-index: 300; width: 36px; height: 36px; border-radius: 50%;
-  border: 1.5px solid var(--bone); pointer-events: none; mix-blend-mode: difference; opacity: 0;
-  transition: width 200ms var(--ease), height 200ms var(--ease), left 200ms var(--ease), top 200ms var(--ease), background 200ms;
-}
-.cursor.is-hot { width: 72px; height: 72px; left: -36px; top: -36px; background: var(--bone); }
 
 /* ════════ Shared UI ════════ */
 .pill {
@@ -114,7 +114,7 @@ html.lenis, html.lenis body { height: auto; }
 .frame .vid { height: 116%; top: -8%; }
 
 /* ════════ 01 WAKE ════════ */
-.wake { height: 100svh; min-height: 640px; overflow: hidden; display: grid; align-items: end; }
+.wake { min-height: max(100svh, 640px); padding-top: 110px; overflow: hidden; display: grid; align-items: end; }
 .wake__media { position: absolute; inset: 0; z-index: -1; transform-origin: 60% 40%; }
 .wake__inner { padding: 0 24px 96px; max-width: 1400px; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
@@ -312,13 +312,13 @@ html.lenis, html.lenis body { height: auto; }
 .outro__meta { font-size: 11px; letter-spacing: 0.14em; color: var(--grey); text-transform: uppercase; }
 
 /* Shared widget restyle */
-.term { border-color: rgba(57, 255, 143, 0.4); background: rgba(0, 0, 0, 0.86); }
+
 .drawer { background: #0b0b0c !important; }
 .seg__opt.is-on { background: rgba(57, 255, 143, 0.14); box-shadow: inset 0 0 0 1px var(--green); }
 
 @media (prefers-reduced-motion: reduce) {
   .grain, .chyron__rec, .board-sign__blink, .hud__mark span, .scrollcue__bar { animation: none; }
-  .cursor { display: none; }
+  .bolt-trail { display: none; }
   .frame .vid { height: 100%; top: 0; }
 }
 
