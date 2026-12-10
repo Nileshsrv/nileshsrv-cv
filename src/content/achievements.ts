@@ -7,6 +7,8 @@ export interface Unlock {
 }
 
 export const unlocks: Unlock[] = [
+  // Code Conquest, Shaastra 2027 (IIT Madras): bot programming, rovers. Format per code-conquest.shaastra.org; placing from Nilesh.
+  { title: 'Code Conquest · Shaastra 2027', note: 'Finalist · IIT Madras · #3 of 60 teams in prelims', kind: 'final' },
   { title: 'RoboReach', note: 'Finalist · Techfest IIT Bombay', kind: 'final' },
   { title: 'EcoCircuit', note: 'Finalist · Techfest IIT Bombay', kind: 'final' },
   { title: 'Namma Space', note: 'Pre-Final', kind: 'final' },
@@ -40,3 +42,30 @@ export const achievements: Record<AchievementId, string> = {
   'found-uart': 'Found the UART terminal',
   'all-powered': '7/7 powered',
 };
+
+/** Finals coming up. Shown as boarding passes in the Signal scene. */
+export interface Final {
+  event: string;
+  fest: string;
+  where: string;
+  line: string;
+  stat?: string;
+  url?: string;
+}
+
+export const finalsSeason: Final[] = [
+  {
+    event: 'Code Conquest',
+    fest: 'Shaastra 2027',
+    where: 'IIT Madras',
+    line: 'Bot programming: write the code, command the rovers, conquer the map.',
+    stat: '#3 of 60 teams in prelims',
+    url: 'https://code-conquest.shaastra.org/',
+  },
+  {
+    event: 'EcoCircuit',
+    fest: 'Techfest',
+    where: 'IIT Bombay',
+    line: 'Through to the finals.',
+  },
+];

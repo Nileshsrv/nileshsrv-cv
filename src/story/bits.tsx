@@ -6,8 +6,6 @@ export function Chyron({ scene, tone = 'light' }: { scene: Scene; tone?: 'light'
     <div className={`chyron chyron--${tone}`} aria-hidden="true">
       <span className="chyron__rec">● REC</span>
       <span>{scene.file}</span>
-      <span>{scene.time}</span>
-      <span>{scene.place}</span>
     </div>
   );
 }

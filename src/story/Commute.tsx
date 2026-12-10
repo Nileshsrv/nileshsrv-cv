@@ -10,6 +10,7 @@ export function Commute() {
         <div className="commute__bg">
           <Video name="carriage" />
           <div className="tint tint--red" />
+          <div className="commute__dawn" aria-hidden="true" />
         </div>
         <Chyron scene={scene} />
         <div className="commute__grid">
@@ -30,6 +31,9 @@ export function Commute() {
             <figcaption className="board-sign mono" aria-hidden="true">
               <span className="board-sign__row">
                 <b>L1</b> <span>VIT · SOLKRIT · LAB</span> <em>06:12</em>
+              </span>
+              <span className="board-sign__row board-sign__sun">
+                <span>SUNRISE</span> <em>06:14</em>
               </span>
               <span className="board-sign__row board-sign__blink">TRAIN ARRIVING</span>
             </figcaption>

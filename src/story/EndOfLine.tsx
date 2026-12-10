@@ -58,7 +58,7 @@ export function EndOfLine({ onPlain }: { onPlain: () => void }) {
         <footer className="outro">
           <p className="voice">{monologue.endofline.outro}</p>
           <p className="mono outro__meta">
-            {identity.name} · {identity.site} · video: Mixkit free license
+            {identity.name} · {identity.site}
           </p>
         </footer>
       </div>

@@ -17,6 +17,8 @@ export const identity = {
   github: { handle: 'Nileshsrv', url: 'https://github.com/Nileshsrv' },
   linkedin: 'https://www.linkedin.com/in/nilesh-kumar-srivastava/',
   instagram: { handle: 'nileshsrv_0725', url: 'https://instagram.com/nileshsrv_0725' },
+  // TODO(nilesh): paste your Spotify profile URL here. Until then the Spotify button shows "soon".
+  spotify: null as string | null,
   resume: '/resume.pdf',
 } as const;
 

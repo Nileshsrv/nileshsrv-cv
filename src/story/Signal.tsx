@@ -1,4 +1,5 @@
 import { research } from '../content/identity';
+import { finalsSeason } from '../content/achievements';
 import { frontier, monologue, sceneById } from '../content/story';
 import { projects } from '../content/projects';
 import { Chyron, SceneTitle, Tags } from './bits';
@@ -38,6 +39,33 @@ export function Signal() {
                   {d}
                 </p>
               ))}
+            </article>
+          ))}
+        </div>
+
+        <h3 className="finals__h">Finals season</h3>
+        <div className="finals">
+          {finalsSeason.map((f) => (
+            <article key={f.event} className="pass" aria-labelledby={`pass-${f.event}`}>
+              <div className="pass__main">
+                <p className="pass__fest mono">{f.fest} · {f.where}</p>
+                <h4 id={`pass-${f.event}`} className="pass__event">
+                  {f.url ? (
+                    <a href={f.url} target="_blank" rel="noopener noreferrer">{f.event} <span aria-hidden="true">↗</span></a>
+                  ) : (
+                    f.event
+                  )}
+                </h4>
+                <p className="pass__line">{f.line}</p>
+                {f.stat && <p className="pass__stat mono">{f.stat}</p>}
+              </div>
+              <div className="pass__stub mono" aria-hidden="true">
+                <span>FROM</span>
+                <b>PRELIMS</b>
+                <span>TO</span>
+                <b>FINALS</b>
+                <i className="pass__stamp">QUALIFIED</i>
+              </div>
             </article>
           ))}
         </div>

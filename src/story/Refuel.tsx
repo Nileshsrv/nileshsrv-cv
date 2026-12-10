@@ -1,7 +1,12 @@
-/** 10:30 interlude: scroll tilts the kettle, pours, and fills the word with tea. Animated in Story.tsx. */
+import { monologue, sceneById } from '../content/story';
+import { Chyron, SceneTitle } from './bits';
+import { SpareTime } from './SpareTime';
+
+/** 17:30 off the clock: scroll pours the chai and fills the word, then the spare-time cards. Animated in Story.tsx. */
 export function Refuel() {
+  const scene = sceneById('offclock');
   return (
-    <section className="refuel" aria-label="Interlude: refuel">
+    <section id="offclock" className="scene refuel" aria-labelledby="offclock-h">
       <div className="refuel__pin">
         <div className="wrap refuel__grid">
           <svg className="refuel__art" viewBox="-80 0 500 520" aria-hidden="true">
@@ -55,16 +60,22 @@ export function Refuel() {
           </svg>
 
           <div className="refuel__text">
+            <SceneTitle scene={scene} id="offclock-h" />
             <p className="refuel__time mono">
-              <span className="refuel__clock">10:30</span> · pantry · interlude
+              <span className="refuel__clock">17:30</span> · canteen · chai
             </p>
             <p className="refuel__word" aria-label="Refuel">
               <span className="refuel__outline" aria-hidden="true">Refuel</span>
               <span className="refuel__fill" aria-hidden="true">Refuel</span>
             </p>
-            <p className="voice refuel__voice">Flash. Probe. Refill. Repeat.</p>
+            <p className="voice refuel__voice">{monologue.offclock.voice}</p>
           </div>
         </div>
+        <Chyron scene={scene} />
+      </div>
+      <div className="wrap refuel__spare">
+        <h2 className="refuel__head">{monologue.offclock.head}</h2>
+        <SpareTime />
       </div>
     </section>
   );

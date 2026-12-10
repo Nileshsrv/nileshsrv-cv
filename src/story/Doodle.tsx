@@ -271,7 +271,7 @@ export function Doodle() {
   return (
     <section className={`doodle doodle--${themeDef.ui}`} aria-labelledby="doodle-h">
       <div className="doodle__head">
-        <h3 id="doodle-h" className="doodle__title">Doodle board</h3>
+        <h3 id="doodle-h" className="doodle__title">Leave your mark</h3>
         <div className="doodle__themes" role="radiogroup" aria-label="Board theme">
           {THEMES.map((t) => (
             <button

@@ -13,9 +13,10 @@ import { Signal } from './Signal';
 import { AfterHours } from './AfterHours';
 import { EndOfLine } from './EndOfLine';
 import { Refuel } from './Refuel';
-import { Dusk } from './Dusk';
+import { Dusk, PINS } from './Dusk';
 import { Ticket, type Journey } from './Ticket';
 import { Guide } from './Guide';
+import { Sky, paintSky } from './Sky';
 
 const TICKET_KEY = 'nks.ticket';
 let introSeen = false;
@@ -170,7 +171,10 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
             ctl.from('.commute__head', { opacity: 0.08, y: 30, duration: 1 });
             lines.forEach((l) => ctl.fromTo(l, { opacity: 0.1, x: -30 }, { opacity: 1, x: 0, duration: 1 }));
             ctl.fromTo('.commute__frame', { clipPath: 'inset(30% 20% 30% 20%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: lines.length, ease: 'none' }, 0);
+            // Sunrise: warm light climbs up behind the platform while he talks.
+            ctl.fromTo('.commute__dawn', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: lines.length, ease: 'none' }, 0);
           } else {
+            gsap.fromTo('.commute__dawn', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '.commute', start: 'top 60%', end: 'bottom 40%', scrub: true } });
             // Phones: no pin (the column is taller than the screen); each line lights as it arrives.
             lines.forEach((l) =>
               gsap.fromTo(l, { opacity: 0.1, x: -20 }, { opacity: 1, x: 0, duration: 0.6, scrollTrigger: { trigger: l, start: 'top 85%' } }),
@@ -197,6 +201,19 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
             .to('.door--r', { xPercent: 101, duration: 0.6, ease: 'power2.in' }, '<')
             .to(track, { x: () => -dist(), duration: 3 })
             .fromTo('.linemap__fill', { scaleX: 0 }, { scaleX: 1, duration: 3 }, '<');
+          // Each station "arrives" as its card crosses the middle: the line map lights it and the TT announces it.
+          const stationEls = gsap.utils.toArray<HTMLElement>('.station');
+          stationEls.forEach((card, i) => {
+            ScrollTrigger.create({
+              trigger: card,
+              containerAnimation: ttl,
+              start: 'left 60%',
+              end: 'right 40%',
+              onToggle: (self) => {
+                if (self.isActive) window.dispatchEvent(new CustomEvent('nks:station', { detail: { i, last: i === stationEls.length - 1, name: card.querySelector('.station__name')?.textContent ?? '' } }));
+              },
+            });
+          });
           gsap.utils.toArray<HTMLElement>('.station').forEach((card) => {
             gsap.from(card.querySelectorAll('.station__name, .station__what, .stack, .station__links'), {
               opacity: 0,
@@ -221,7 +238,7 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
           gsap.fromTo('.marquee__row--b', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.afterhours', start: 'top bottom', end: 'bottom top', scrub: true } });
           gsap.from('.log__row', { opacity: 0, x: -20, duration: 0.4, stagger: 0.05, ease: 'power2.out', scrollTrigger: { trigger: '.log', start: 'top 80%' } });
 
-          // ── 10:30 REFUEL: kettle tilts, pours, the word fills with tea ──
+          // ── 17:30 OFF THE CLOCK: kettle tilts, pours, the word fills with chai ──
           const fillEl = el.querySelector<HTMLElement>('.refuel__fill')!;
           const setH = () => fillEl.style.setProperty('--h', `${fillEl.offsetHeight}px`);
           setH();
@@ -237,32 +254,66 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
             .fromTo('.refuel__liquid', { attr: { y: 498, height: 0 } }, { attr: { y: 352, height: 146 }, duration: 2 })
             .fromTo('.refuel__foam', { attr: { y: 494 } }, { attr: { y: 350 }, duration: 2 }, '<')
             .fromTo(fillEl, { '--fill': 0 }, { '--fill': 1, duration: 2 }, '<')
-            .fromTo(mins, { m: 0 }, { m: 12, duration: 2, onUpdate: () => { clock.textContent = `10:${String(30 + Math.round(mins.m)).padStart(2, '0')}`; } }, '<')
+            .fromTo(mins, { m: 0 }, { m: 12, duration: 2, onUpdate: () => { clock.textContent = `17:${String(30 + Math.round(mins.m)).padStart(2, '0')}`; } }, '<')
             .to('.refuel__stream', { attr: { y: 484, height: 0 }, duration: 0.3 })
             .to('.refuel__kettle', { rotation: 0, svgOrigin: '60 175', duration: 0.8, ease: 'power2.inOut' }, '<')
             .fromTo('.refuel__steam path', { opacity: 0, y: 14 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.6 }, '<');
 
-          // ── 18:52 DUSK: sky scrubs to night, sun sets, windows light up ──
-          const dclock = el.querySelector<HTMLElement>('.dusk__clock')!;
-          const dm = { m: 0 };
-          gsap
-            .timeline({
-              defaults: { ease: 'none' },
-              scrollTrigger: { trigger: '.dusk', start: 'top top', end: '+=230%', scrub: 0.8, pin: '.dusk__pin' },
-            })
-            .fromTo('.dusk__sun', { yPercent: -85 }, { yPercent: 108, duration: 3.3 }, 0)
-            .to('.dusk__sky--set', { opacity: 1, duration: 1.3 }, 0.3)
-            .to('.dusk__sky--late', { opacity: 1, duration: 1.3 }, 1.5)
-            .to('.dusk__sky--night', { opacity: 1, duration: 1.2 }, 2.7)
-            .to('.dusk__stars', { opacity: 1, duration: 1 }, 3)
-            .fromTo('.dusk__back', { fill: '#b5577a' }, { fill: '#1a1030', duration: 3.6 }, 0.2)
-            .fromTo('.dusk__front', { fill: '#5b2546' }, { fill: '#08060d', duration: 3.6 }, 0.2)
-            .to('.dusk__text', { color: '#f1ece2', duration: 1.2 }, 1.1)
-            .fromTo('.dusk__windows rect', { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: { amount: 1.8, from: 'random' } }, 2)
-            .fromTo(dm, { m: 0 }, { m: 102, duration: 4, onUpdate: () => {
-              const t = 17 * 60 + 58 + Math.round(dm.m);
-              dclock.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+          // ── 18:52 OFF THE MAP: he walks the trail as the sun sets; camp lights up at night ──
+          const om = el.querySelector<HTMLElement>('.offmap')!;
+          const art = om.querySelector<HTMLElement>('.offmap__art')!;
+          const trail = om.querySelector<SVGPathElement>('#offmap-trail')!;
+          const trailMask = om.querySelector<SVGPathElement>('.offmap__reveal')!;
+          const L = trail.getTotalLength();
+          gsap.set(trailMask, { strokeDasharray: L, strokeDashoffset: L });
+          om.querySelectorAll<SVGGElement>('.offmap__pin-mark').forEach((g) => {
+            const pt = trail.getPointAtLength(L * PINS[Number(g.dataset.i)]![0]);
+            gsap.set(g, { x: pt.x, y: pt.y - 6 });
+          });
+          const omClock = om.querySelector<HTMLElement>('.offmap__clock')!;
+          const omMin = { m: 0 };
+          let walkT = 0;
+          const otl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: om,
+              start: 'top top',
+              end: '+=240%',
+              scrub: 0.8,
+              pin: '.offmap__pin',
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                om.classList.add('is-walking');
+                window.clearTimeout(walkT);
+                walkT = window.setTimeout(() => om.classList.remove('is-walking'), 160);
+                om.classList.toggle('is-night', self.progress > 0.72);
+              },
+            },
+          });
+          otl
+            .to(trailMask, { strokeDashoffset: 0, duration: 3.2 }, 0.2)
+            .to('.offmap__walker', { motionPath: { path: trail, align: trail, alignOrigin: [0.5, 1] }, duration: 3.2 }, 0.2)
+            .to(art, { x: () => -Math.max(0, art.offsetWidth - window.innerWidth), duration: 3.4 }, 0.1)
+            .to('.offmap__ridge--far', { x: -30, duration: 4 }, 0)
+            .to('.offmap__ridge--mid', { x: -70, duration: 4 }, 0)
+            .to('.offmap__ridge--near', { x: -120, duration: 4 }, 0)
+            .to('.offmap__sun', { y: 330, duration: 3 }, 0)
+            .to('.offmap__sky--late', { opacity: 1, duration: 1.2 }, 1.1)
+            .to('.offmap__sky--night', { opacity: 1, duration: 1.1 }, 2.4)
+            .to('.offmap__stars', { opacity: 1, duration: 0.9 }, 2.8)
+            .fromTo('.offmap__ridge--far', { fill: '#8a3d78' }, { fill: '#1b1638', duration: 3.2 }, 0.3)
+            .fromTo('.offmap__ridge--mid', { fill: '#5e2a63' }, { fill: '#120f28', duration: 3.2 }, 0.3)
+            .fromTo('.offmap__ridge--near', { fill: '#3b1c49' }, { fill: '#0b0a1a', duration: 3.2 }, 0.3)
+            .fromTo('.offmap__hill', { fill: '#22122e' }, { fill: '#06050d', duration: 3.2 }, 0.3)
+            .to('.offmap__fire', { opacity: 1, duration: 0.3 }, 3.1)
+            .to('.offmap__fireglow', { opacity: 1, duration: 0.6 }, 3.1)
+            .fromTo(omMin, { m: 0 }, { m: 48, duration: 4, onUpdate: () => {
+              const t = 18 * 60 + 52 + Math.round(omMin.m);
+              omClock.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
             } }, 0);
+          PINS.forEach(([f], i) => {
+            otl.fromTo(`.offmap__pin-mark[data-i="${i}"]`, { opacity: 0, scale: 0, transformOrigin: '50% 100%' }, { opacity: 1, scale: 1, duration: 0.15, ease: 'back.out(3)' }, 0.2 + 3.2 * f);
+          });
 
           // ── 07 END OF LINE ──
           gsap.from('.endofline__big span', { yPercent: 100, opacity: 0, duration: 1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.endofline__big', start: 'top 85%' } });
@@ -292,17 +343,35 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
     }
 
     // Scene tracking for the HUD clock. Created after the pins so it measures their added scroll length.
+    const trackers: { id: SceneId; min: number; st: ScrollTrigger }[] = [];
     const track = gsap.context(() => {
       scenes.forEach((s) => {
-        ScrollTrigger.create({
+        const [hh, mm] = s.time.split(':').map(Number) as [number, number];
+        const st = ScrollTrigger.create({
           trigger: `#${s.id}`,
           start: 'top 55%',
           end: 'bottom 55%',
           refreshPriority: -1,
           onToggle: (self) => self.isActive && setActive(s.id),
         });
+        trackers.push({ id: s.id, min: hh * 60 + mm, st });
       });
     }, el);
+
+    // The story's clock runs continuously between scenes: interpolate, then light the sky.
+    const sky = () => {
+      const y = window.scrollY;
+      let i = -1;
+      for (let k = 0; k < trackers.length; k++) if (trackers[k]!.st.start <= y) i = k;
+      if (i < 0) return paintSky(trackers[0]!.min);
+      const a = trackers[i]!, b = trackers[i + 1];
+      if (!b) return paintSky(a.min);
+      const p = Math.min(1, Math.max(0, (y - a.st.start) / (b.st.start - a.st.start || 1)));
+      paintSky(a.min + (b.min - a.min) * p, a.id === 'dusk' && p < 0.85);
+    };
+    window.addEventListener('scroll', sky, { passive: true });
+    ScrollTrigger.addEventListener('refresh', sky);
+    sky();
     ScrollTrigger.sort();
 
     // Fonts and videos change layout: refresh once they settle.
@@ -312,6 +381,8 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
 
     return () => {
       window.removeEventListener('load', refresh);
+      window.removeEventListener('scroll', sky);
+      ScrollTrigger.removeEventListener('refresh', sky);
       track.revert();
       mm.revert();
       stopLenis();
@@ -321,6 +392,11 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
   // HUD clock scrambles to the new time on scene change.
   useLayoutEffect(() => {
     if (reduced()) return;
+    // Entering after hours: the screen glitches, Mr Robot style.
+    if (active === 'afterhours') {
+      document.documentElement.classList.add('is-glitch');
+      window.setTimeout(() => document.documentElement.classList.remove('is-glitch'), 650);
+    }
     const s = scenes.find((x) => x.id === active)!;
     gsap.to('[data-hud-time]', { duration: 0.6, scrambleText: { text: s.time, chars: '0123456789', speed: 0.8 } });
     gsap.to('[data-hud-place]', { duration: 0.6, scrambleText: { text: s.place, chars: 'upperCase', speed: 0.6 } });
@@ -345,13 +421,14 @@ export default function Story({ onPlain }: { onPlain: () => void }) {
       <Hud active={active} onPlain={onPlain} />
       {go && <Guide active={active} />}
       <Cursor />
+      <Sky />
       <main id="main">
         <Wake />
         <Commute />
         <Transit />
         <ClockIn />
-        <Refuel />
         <Signal />
+        <Refuel />
         <Dusk />
         <AfterHours />
         <EndOfLine onPlain={onPlain} />

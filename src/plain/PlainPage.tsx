@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { spareTime } from '../content/story';
 import '../styles/plain.css';
 import { identity, experience, research, education } from '../content/identity';
 import { blocks } from '../content/blocks';
@@ -165,6 +166,16 @@ export default function PlainPage({ onFieldManual }: { onFieldManual: () => void
             ))}
           </ul>
           <p className="plain__meta">Campus: {identity.campus.join(' · ')}</p>
+        </section>
+
+        <section id="p-spare" aria-labelledby="h-spare">
+          <h2 id="h-spare">Off the clock</h2>
+          <ul className="plain__list">
+            <li>Music: {spareTime.music.line} Plays {spareTime.music.plays.join(', ').toLowerCase()}.</li>
+            <li>Cricket: {spareTime.cricket.line}</li>
+            <li>Badminton.</li>
+            <li>Adventure: {spareTime.travel.line}</li>
+          </ul>
         </section>
 
         <section id="p-contact" aria-labelledby="h-con">

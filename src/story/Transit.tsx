@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { monologue, sceneById, stations, archive } from '../content/story';
 import { projects, type Project } from '../content/projects';
 import { blockById } from '../content/blocks';
@@ -23,7 +23,6 @@ function Station({ p, i, onReadme }: { p: Project; i: number; onReadme: (p: Proj
       <h3 id={`stn-${p.id}`} className="station__name">{p.name}</h3>
       <Tags badges={p.badges} />
       <p className="station__what">{p.what}</p>
-      {p.detail[1] && <p className="station__more">{p.detail[p.detail.length - 1]}</p>}
       <ul className="stack" aria-label="Stack">
         {p.stack.map((s) => (
           <li key={s}>{s}</li>
@@ -54,7 +53,15 @@ function Station({ p, i, onReadme }: { p: Project; i: number; onReadme: (p: Proj
 export function Transit() {
   const scene = sceneById('transit');
   const [readme, setReadme] = useState<Project | null>(null);
+  const [at, setAt] = useState(-1);
   const list = stations.map(byId);
+
+  // Story.tsx fires this as each station slides into the middle of the window.
+  useEffect(() => {
+    const on = (e: Event) => setAt((e as CustomEvent<{ i: number }>).detail.i);
+    window.addEventListener('nks:station', on);
+    return () => window.removeEventListener('nks:station', on);
+  }, []);
 
   return (
     <>
@@ -66,13 +73,15 @@ export function Transit() {
           </div>
           <Chyron scene={scene} />
           <div className="linemap" aria-hidden="true">
-            <span className="linemap__label mono">LINE 1</span>
+            <span className="linemap__label mono">
+              LINE 1{at >= 0 && list[at] ? <span className="linemap__now"> · {list[at]!.name.split(':')[0]}</span> : null}
+            </span>
             <div className="linemap__rail">
               <span className="linemap__fill" />
-              {list.map((p) => (
-                <span key={p.id} className="linemap__stop">
+              {list.map((p, i) => (
+                <span key={p.id} className={`linemap__stop${i === at ? ' is-at' : ''}${i < at ? ' is-past' : ''}`} title={p.name}>
                   <i />
-                  <em className="mono">{p.name.split(':')[0]}</em>
+                  <em className="mono">{String(i + 1).padStart(2, '0')}</em>
                 </span>
               ))}
             </div>

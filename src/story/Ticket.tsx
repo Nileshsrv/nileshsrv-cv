@@ -26,7 +26,8 @@ export function Ticket({ onPick }: { onPick: (j: Journey) => void }) {
       if (still) return;
       gsap.from('.ticket__tt', { x: -120, opacity: 0, duration: 0.8, ease: 'back.out(1.4)' });
       gsap.from('.ticket__bubble', { scale: 0.6, opacity: 0, transformOrigin: '0% 100%', duration: 0.5, delay: 0.35, ease: 'back.out(2)' });
-      gsap.from('.ticket__stub', { y: 40, opacity: 0, rotate: () => gsap.utils.random(-6, 6), duration: 0.6, stagger: 0.1, delay: 1.1, ease: 'power3.out' });
+      gsap.fromTo('.ticket__stub', { y: 40, opacity: 0, rotation: () => gsap.utils.random(-6, 6) }, { y: 0, opacity: 1, rotation: 0, duration: 0.6, stagger: 0.1, delay: 1.1, ease: 'power3.out', clearProps: 'transform' });
+      gsap.from('.ticket__hint', { opacity: 0, duration: 0.5, delay: 1.6 });
     }, el);
     let i = 0;
     const timer = still
