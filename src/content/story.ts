@@ -85,7 +85,7 @@ export const stations = [
   'telegram-bots',
 ] as const;
 
-export const archive = ['agrisense', 'school-builds', 'pcci', 'lattice', 'roboreach', 'wrc-2026'] as const;
+export const archive = ['agrisense', 'school-builds', 'pcci', 'lattice', 'roboreach', 'wrc-2026', 'robo-events'] as const;
 
 export const frontier = ['smart-bandage', 'namma-space'] as const;
 

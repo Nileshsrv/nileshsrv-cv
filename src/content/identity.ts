@@ -6,7 +6,7 @@ export const identity = {
   shortName: 'Nilesh',
   initials: 'NKS',
   tagline: 'Embedded Systems · Edge AI · Autonomous Robotics',
-  subline: 'Building technology beyond the screen.',
+  subline: 'currently debugging something that worked yesterday.',
   bio: 'First-year B.Tech student at VIT Vellore and embedded-systems developer. Turns sensor data, physical systems, and algorithms into practical solutions across agritech, disaster resilience, vehicular safety, and intelligent automation.',
   based: 'Noida, NCR, India',
   studying: 'VIT Vellore',
